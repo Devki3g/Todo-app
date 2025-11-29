@@ -1,0 +1,120 @@
+.settings-panel {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.settings-sections {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-xl;
+}
+
+.settings-section {
+    @include card;
+
+    h3 {
+        color: var(--text-color);
+        margin-bottom: $spacing-lg;
+        font-size: 1.25rem;
+        @include flex-center;
+        gap: $spacing-sm;
+        padding-bottom: $spacing-sm;
+        border-bottom: 2px solid var(--border-color);
+    }
+}
+
+.setting-item {
+    @include flex-between;
+    padding: $spacing-md 0;
+    border-bottom: 1px solid var(--border-color);
+
+    &:last-child {
+        border-bottom: none;
+    }
+
+    @include mobile {
+        flex-direction: column;
+        gap: $spacing-md;
+        align-items: flex-start;
+    }
+}
+
+.setting-info {
+    .setting-label {
+        display: block;
+        font-weight: 600;
+        color: var(--text-color);
+        margin-bottom: $spacing-xs;
+    }
+
+    .setting-description {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+    }
+}
+
+.switch-toggle {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+
+    input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+        position: absolute;
+
+        &:checked + .toggle-slider {
+            background: $primary;
+
+            &::before {
+                transform: translateX(26px);
+            }
+        }
+    }
+
+    .toggle-slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: $secondary;
+        transition: $transition;
+        border-radius: 24px;
+
+        &::before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background: white;
+            transition: $transition;
+            border-radius: 50%;
+            box-shadow: $shadow-sm;
+        }
+    }
+}
+
+.action-buttons {
+    display: flex;
+    gap: $spacing-md;
+    flex-wrap: wrap;
+
+    @include mobile {
+        flex-direction: column;
+    }
+
+    .btn {
+        flex: 1;
+        min-width: 150px;
+
+        @include mobile {
+            width: 100%;
+        }
+    }
+}

@@ -1,0 +1,275 @@
+.add-task-container {
+    margin-bottom: $spacing-lg;
+}
+
+.task-form {
+    @include card;
+
+    .form-row {
+        @include flex-between;
+        gap: $spacing-md;
+        margin-bottom: $spacing-md;
+
+        @include mobile {
+            flex-direction: column;
+        }
+    }
+
+    .task-input {
+        @include input-style;
+        flex: 1;
+        padding: $spacing-md;
+
+        &::placeholder {
+            color: var(--text-muted);
+        }
+    }
+
+    .form-options {
+        @include flex-between;
+        gap: $spacing-lg;
+
+        @include mobile {
+            flex-direction: column;
+            gap: $spacing-md;
+        }
+    }
+
+    .option-group {
+        flex: 1;
+    }
+
+    .option-label {
+        @include flex-center;
+        gap: $spacing-sm;
+        color: var(--text-color);
+        font-weight: 500;
+
+        .option-select {
+            @include input-style;
+            padding: $spacing-sm;
+            cursor: pointer;
+        }
+    }
+}
+
+.tasks-controls {
+    margin-bottom: $spacing-lg;
+}
+
+.controls-row {
+    @include flex-between;
+    gap: $spacing-md;
+
+    @include mobile {
+        flex-direction: column;
+        gap: $spacing-md;
+    }
+}
+
+.filter-buttons {
+    @include flex-center;
+    gap: $spacing-xs;
+    background: var(--card-bg);
+    padding: $spacing-xs;
+    border-radius: $radius-md;
+    border: 1px solid var(--border-color);
+}
+
+.filter-btn {
+    @include button-reset;
+    padding: $spacing-sm $spacing-md;
+    border-radius: $radius-sm;
+    color: var(--text-color);
+    transition: $transition;
+
+    &:hover {
+        background: var(--border-color);
+    }
+
+    &.active {
+        background: $primary;
+        color: white;
+    }
+}
+
+.sort-select {
+    @include input-style;
+    padding: $spacing-sm $spacing-md;
+    cursor: pointer;
+}
+
+.tasks-list-container {
+    position: relative;
+}
+
+.tasks-grid {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+}
+
+.task-card {
+    @include card;
+    @include flex-between;
+    gap: $spacing-md;
+    transition: $transition;
+    animation: slideIn 0.3s ease;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow);
+    }
+
+    &.completed {
+        opacity: 0.7;
+        background: rgba($success, 0.05);
+
+        .task-content-text {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+    }
+
+    &.priority-high {
+        border-left: 4px solid $danger;
+    }
+
+    &.priority-medium {
+        border-left: 4px solid $warning;
+    }
+
+    &.priority-low {
+        border-left: 4px solid $success;
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.task-content {
+    flex: 1;
+}
+
+.task-content-text {
+    font-size: 1.1rem;
+    color: var(--text-color);
+    margin-bottom: $spacing-sm;
+    line-height: 1.5;
+}
+
+.task-meta {
+    @include flex-center;
+    gap: $spacing-md;
+    flex-wrap: wrap;
+}
+
+.task-category {
+    padding: 0.25rem 0.75rem;
+    border-radius: 1rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+
+    &.personal {
+        background: rgba($primary, 0.1);
+        color: $primary;
+    }
+
+    &.work {
+        background: rgba($warning, 0.1);
+        color: $warning;
+    }
+
+    &.shopping {
+        background: rgba($success, 0.1);
+        color: $success;
+    }
+
+    &.health {
+        background: rgba($danger, 0.1);
+        color: $danger;
+    }
+}
+
+.task-priority {
+    font-size: 0.8rem;
+    font-weight: 600;
+
+    &.high {
+        color: $danger;
+    }
+
+    &.medium {
+        color: $warning;
+    }
+
+    &.low {
+        color: $success;
+    }
+}
+
+.task-actions {
+    @include flex-center;
+    gap: $spacing-xs;
+}
+
+.task-action-btn {
+    @include button-reset;
+    @include flex-center;
+    padding: $spacing-sm;
+    border-radius: $radius-sm;
+    color: var(--text-color);
+    transition: $transition;
+
+    &:hover {
+        background: var(--border-color);
+        transform: scale(1.1);
+    }
+
+    &.complete-btn:hover {
+        color: $success;
+    }
+
+    &.edit-btn:hover {
+        color: $primary;
+    }
+
+    &.delete-btn:hover {
+        color: $danger;
+    }
+}
+
+.empty-state {
+    text-align: center;
+    padding: $spacing-xl;
+    color: var(--text-muted);
+    display: none;
+
+    &.show {
+        display: block;
+    }
+
+    .empty-icon {
+        font-size: 4rem;
+        margin-bottom: $spacing-md;
+        opacity: 0.5;
+    }
+
+    h3 {
+        font-size: 1.5rem;
+        margin-bottom: $spacing-sm;
+        color: var(--text-color);
+    }
+
+    p {
+        opacity: 0.8;
+    }
+}

@@ -1,0 +1,1137 @@
+// العنوان الرئيسي
+.todo-title {
+    font-size: $font-size-xl;
+    font-weight: 700;
+    color: var(--text-color);
+    @include flex-center;
+    gap: $spacing-sm;
+
+    .icon {
+        font-size: 2rem;
+    }
+}
+
+
+// الهيدر المحسن
+.navbar {
+    background: var(--card-bg);
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--border-color);
+
+    .content {
+        @include flex-between;
+        padding: $spacing-md 0;
+        position: relative;
+
+        @include mobile {
+            flex-wrap: wrap;
+            gap: $spacing-md;
+        }
+    }
+
+    .menu {
+        @include flex-center;
+        gap: $spacing-lg;
+        flex: 1;
+
+        @include mobile {
+            justify-content: space-between;
+            width: 100%;
+        }
+    }
+
+    .actions {
+        @include flex-center;
+        gap: $spacing-md;
+    }
+}
+
+
+// قائمة التنقل
+.nav-menu {
+    @include flex-center;
+    gap: $spacing-md;
+
+    @include mobile {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--card-bg);
+        @include flex-column;
+        gap: 0;
+        border: 1px solid var(--border-color);
+        border-radius: $radius-md;
+        box-shadow: $shadow-lg;
+        display: none;
+        z-index: 1000;
+        
+        &.active {
+            display: flex;
+        }
+    }
+
+    .nav-list {
+        @include flex-center;
+        gap: $spacing-md;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+
+        @include mobile {
+            @include flex-column;
+            gap: 0;
+            width: 100%;
+        }
+    }
+
+    .nav-item {
+        position: relative;
+
+        .nav-link {
+            @include flex-center;
+            gap: $spacing-xs;
+            padding: $spacing-sm $spacing-md;
+            color: var(--text-color);
+            text-decoration: none;
+            border-radius: $radius-md;
+            transition: $transition;
+            font-weight: 500;
+            border: 2px solid transparent;
+
+            &:hover {
+                background: var(--border-color);
+                color: $primary-color;
+                text-decoration: none;
+            }
+
+            &.active {
+                background: $primary-color;
+                color: white;
+                border-color: $primary-color;
+            }
+
+            .nav-icon {
+                font-size: 1.1rem;
+                width: 20px;
+                text-align: center;
+            }
+        }
+    }
+
+
+.theme-switch {
+    position: relative;
+    display: inline-block;
+    width: $switch-width;
+    height: $switch-height;
+
+    .theme-checkbox {
+        opacity: 0;
+        width: 0;
+        height: 0;
+        position: absolute;
+
+        &:checked + .switch-slider {
+            background: $switch-checked-bg;
+
+            &::before {
+                transform: translateX(30px);
+            }
+
+            .switch-icon {
+                &.sun { opacity: 0; }
+                &.moon { opacity: 1; }
+            }
+        }
+    }
+
+    .switch-slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: $switch-bg;
+        transition: $transition;
+        border-radius: $switch-height;
+
+        &::before {
+            position: absolute;
+            content: "";
+            height: $switch-knob-size;
+            width: $switch-knob-size;
+            left: 2px;
+            bottom: 2px;
+            background: $switch-knob-bg;
+            transition: $transition;
+            border-radius: 50%;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .switch-icon {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.8rem;
+            transition: $transition;
+            color: white;
+
+            &.sun {
+                left: 8px;
+                opacity: 1;
+            }
+
+            &.moon {
+                right: 8px;
+                opacity: 0;
+            }
+        }
+    }
+
+    &:hover .switch-slider {
+        box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+    }
+}
+
+
+// أنماط الأقسام
+.content-section {
+    display: none;
+    
+    &.active {
+        display: block;
+        animation: fadeIn 0.3s ease;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.stats-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: $spacing-md;
+    
+    @include mobile {
+        grid-template-columns: 1fr;
+    }
+}
+
+.stat-card {
+    background: var(--card-bg);
+    border-radius: $radius-lg;
+    padding: $spacing-lg;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+    text-align: center;
+    transition: $transition;
+    
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+    }
+    
+    .stat-icon {
+        font-size: 2.5rem;
+        color: $primary-color;
+        margin-bottom: $spacing-md;
+    }
+    
+    .stat-info {
+        h3 {
+            color: var(--text-muted);
+            font-size: $font-size-sm;
+            margin-bottom: $spacing-sm;
+            font-weight: 500;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-color);
+            display: block;
+        }
+    }
+}
+
+// تحديث الإحصائيات
+.stats {
+    @include flex-center;
+    gap: $spacing-lg;
+    background: var(--card-bg);
+    padding: $spacing-sm $spacing-md;
+    border-radius: $radius-md;
+    border: 1px solid var(--border-color);
+
+    @include mobile {
+        gap: $spacing-md;
+        order: 3;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .stat-item {
+        @include flex-center;
+        gap: $spacing-xs;
+        font-size: $font-size-sm;
+
+        .stat-label {
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .stat-value {
+            font-weight: 700;
+            color: $primary-color;
+            font-size: $font-size-lg;
+            min-width: 20px;
+            text-align: center;
+        }
+    }
+}
+
+// الإحصائيات
+.stats {
+    @include flex-center;
+    gap: $spacing-lg;
+
+    @include mobile {
+        gap: $spacing-md;
+    }
+
+    .stat-item {
+        @include flex-center;
+        gap: $spacing-xs;
+        font-size: $font-size-sm;
+
+        .stat-label {
+            color: var(--text-muted);
+        }
+
+        .stat-value {
+            font-weight: 600;
+            color: $primary-color;
+            font-size: $font-size-lg;
+        }
+    }
+}
+
+// زر تبديل السمة
+.theme-toggle {
+    @include button-secondary;
+    width: 48px;
+    height: 48px;
+    padding: $spacing-sm;
+
+    .theme-icon {
+        font-size: 1.2rem;
+        transition: $transition;
+
+        &.moon {
+            display: none;
+        }
+    }
+
+    [data-theme="dark"] & {
+        .theme-icon {
+            &.sun {
+                display: none;
+            }
+            
+            &.moon {
+                display: block;
+            }
+        }
+    }
+
+    &:hover {
+        transform: translateY(-2px) rotate(15deg);
+    }
+}
+
+
+// قسم الإعدادات
+.settings-container {
+    max-width: 800px;
+    margin: 0 auto;
+
+    h2 {
+        color: var(--text-color);
+        margin-bottom: $spacing-lg;
+        font-size: 1.75rem;
+        display: flex;
+        align-items: center;
+        gap: $spacing-sm;
+
+        i {
+            color: $primary-color;
+        }
+    }
+}
+
+.settings-grid {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-xl;
+}
+
+.setting-group {
+    background: var(--card-bg);
+    border-radius: $radius-lg;
+    padding: $spacing-lg;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+
+    h3 {
+        color: var(--text-color);
+        margin-bottom: $spacing-md;
+        font-size: 1.25rem;
+        display: flex;
+        align-items: center;
+        gap: $spacing-sm;
+        border-bottom: 2px solid var(--border-color);
+        padding-bottom: $spacing-sm;
+
+        i {
+            color: $primary-color;
+            width: 20px;
+        }
+    }
+}
+
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: $spacing-md 0;
+    border-bottom: 1px solid var(--border-color);
+
+    &:last-child {
+        border-bottom: none;
+    }
+}
+
+.setting-info {
+    flex: 1;
+
+    .setting-label {
+        display: block;
+        font-weight: 600;
+        color: var(--text-color);
+        margin-bottom: $spacing-xs;
+        font-size: $font-size-base;
+        cursor: pointer;
+    }
+
+    .setting-description {
+        color: var(--text-muted);
+        font-size: $font-size-sm;
+        line-height: 1.4;
+        margin: 0;
+    }
+}
+
+// Toggle Switch للإعدادات
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+
+    input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+        position: absolute;
+
+        &:checked + .toggle-slider {
+            background: $primary-color;
+
+            &::before {
+                transform: translateX(26px);
+            }
+        }
+    }
+
+    .toggle-slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: $switch-bg;
+        transition: $transition;
+        border-radius: 24px;
+
+        &::before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background: white;
+            transition: $transition;
+            border-radius: 50%;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+    }
+
+    &:hover .toggle-slider {
+        box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+    }
+}
+
+// أزرار الإجراءات
+.setting-actions {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+
+    @include mobile {
+        flex-direction: column;
+    }
+}
+
+.action-btn {
+    @include button-base;
+    padding: $spacing-md;
+    border-radius: $radius-md;
+    font-weight: 600;
+    text-align: center;
+    transition: $transition;
+    border: 2px solid transparent;
+
+    i {
+        margin-left: $spacing-xs;
+    }
+
+    &.export-btn {
+        background: rgba($success-color, 0.1);
+        color: $success-color;
+        border-color: $success-color;
+
+        &:hover {
+            background: $success-color;
+            color: white;
+        }
+    }
+
+    &.import-btn {
+        background: rgba($primary-color, 0.1);
+        color: $primary-color;
+        border-color: $primary-color;
+
+        &:hover {
+            background: $primary-color;
+            color: white;
+        }
+    }
+
+    &.danger-btn {
+        background: rgba($danger-color, 0.1);
+        color: $danger-color;
+        border-color: $danger-color;
+
+        &:hover {
+            background: $danger-color;
+            color: white;
+        }
+    }
+}
+
+// معلومات التطبيق
+.app-info {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: $spacing-sm 0;
+    border-bottom: 1px solid var(--border-color);
+
+    &:last-child {
+        border-bottom: none;
+    }
+
+    .info-label {
+        font-weight: 600;
+        color: var(--text-color);
+    }
+
+    .info-value {
+        color: var(--text-muted);
+        font-size: $font-size-sm;
+    }
+}
+
+// تحسينات للاستجابة
+@include mobile {
+    .setting-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: $spacing-md;
+    }
+
+    .setting-info {
+        width: 100%;
+    }
+
+    .action-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .info-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: $spacing-xs;
+    }
+}
+
+// نموذج إضافة المهام
+.task-form {
+    @include card;
+
+    .input-group {
+        @include flex-between;
+        gap: $spacing-sm;
+        margin-bottom: $spacing-md;
+
+        @include mobile {
+            flex-direction: column;
+        }
+
+        .task-input {
+            @include input-base;
+            flex: 1;
+            
+            &::placeholder {
+                color: var(--text-muted);
+            }
+        }
+
+        .add-btn {
+            @include button-primary;
+            padding: $spacing-md $spacing-lg;
+            white-space: nowrap;
+        }
+    }
+
+    .task-options {
+        @include flex-between;
+        gap: $spacing-md;
+
+        @include mobile {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .option-group {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .option-label {
+            @include flex-column;
+            gap: $spacing-xs;
+            color: var(--text-color);
+            font-weight: 500;
+
+            .option-select {
+                @include input-base;
+                padding: $spacing-sm;
+                cursor: pointer;
+            }
+        }
+    }
+}
+
+// قسم الإعدادات
+.settings-container {
+    max-width: 800px;
+    margin: 0 auto;
+
+    h2 {
+        color: var(--text-color);
+        margin-bottom: $spacing-lg;
+        font-size: 1.75rem;
+        display: flex;
+        align-items: center;
+        gap: $spacing-sm;
+
+        i {
+            color: $primary-color;
+        }
+    }
+}
+
+.settings-grid {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-xl;
+}
+
+.setting-group {
+    background: var(--card-bg);
+    border-radius: $radius-lg;
+    padding: $spacing-lg;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+
+    h3 {
+        color: var(--text-color);
+        margin-bottom: $spacing-md;
+        font-size: 1.25rem;
+        display: flex;
+        align-items: center;
+        gap: $spacing-sm;
+        border-bottom: 2px solid var(--border-color);
+        padding-bottom: $spacing-sm;
+
+        i {
+            color: $primary-color;
+            width: 20px;
+        }
+    }
+}
+
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: $spacing-md 0;
+    border-bottom: 1px solid var(--border-color);
+
+    &:last-child {
+        border-bottom: none;
+    }
+}
+
+.setting-info {
+    flex: 1;
+
+    .setting-label {
+        display: block;
+        font-weight: 600;
+        color: var(--text-color);
+        margin-bottom: $spacing-xs;
+        font-size: $font-size-base;
+        cursor: pointer;
+    }
+
+    .setting-description {
+        color: var(--text-muted);
+        font-size: $font-size-sm;
+        line-height: 1.4;
+        margin: 0;
+    }
+}
+
+// Toggle Switch للإعدادات
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+
+    input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+        position: absolute;
+
+        &:checked + .toggle-slider {
+            background: $primary-color;
+
+            &::before {
+                transform: translateX(26px);
+            }
+        }
+    }
+
+    .toggle-slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: $switch-bg;
+        transition: $transition;
+        border-radius: 24px;
+
+        &::before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background: white;
+            transition: $transition;
+            border-radius: 50%;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+    }
+
+    &:hover .toggle-slider {
+        box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+    }
+}
+
+
+.action-btn {
+    @include button-base;
+    padding: $spacing-md;
+    border-radius: $radius-md;
+    font-weight: 600;
+    text-align: center;
+    transition: $transition;
+    border: 2px solid transparent;
+
+    i {
+        margin-left: $spacing-xs;
+    }
+
+    &.export-btn {
+        background: rgba($success-color, 0.1);
+        color: $success-color;
+        border-color: $success-color;
+
+        &:hover {
+            background: $success-color;
+            color: white;
+        }
+    }
+
+    &.import-btn {
+        background: rgba($primary-color, 0.1);
+        color: $primary-color;
+        border-color: $primary-color;
+
+        &:hover {
+            background: $primary-color;
+            color: white;
+        }
+    }
+
+    &.danger-btn {
+        background: rgba($danger-color, 0.1);
+        color: $danger-color;
+        border-color: $danger-color;
+
+        &:hover {
+            background: $danger-color;
+            color: white;
+        }
+    }
+}
+
+// معلومات التطبيق
+.app-info {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: $spacing-sm 0;
+    border-bottom: 1px solid var(--border-color);
+
+    &:last-child {
+        border-bottom: none;
+    }
+
+    .info-label {
+        font-weight: 600;
+        color: var(--text-color);
+    }
+
+    .info-value {
+        color: var(--text-muted);
+        font-size: $font-size-sm;
+    }
+}
+
+// تحسينات للاستجابة
+@include mobile {
+    .setting-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: $spacing-md;
+    }
+
+    .setting-info {
+        width: 100%;
+    }
+
+    .action-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .info-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: $spacing-xs;
+    }
+}
+
+
+
+// حاوية المهام
+.tasks-container {
+    @include flex-column;
+    gap: $spacing-sm;
+}
+
+// عنصر المهمة
+.task-item {
+    @include card;
+    @include flex-between;
+    @include slide-in(left);
+    gap: $spacing-md;
+    align-items: flex-start;
+
+    @include mobile {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    &:hover {
+        transform: translateY(-2px);
+    }
+
+    // حالات المهمة
+    &.completed {
+        opacity: 0.7;
+        background: rgba($success-color, 0.05);
+
+        .task-text {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+    }
+
+    // أولويات المهمة
+    &.priority-high {
+        border-right: 4px solid $priority-high;
+    }
+
+    &.priority-medium {
+        border-right: 4px solid $priority-medium;
+    }
+
+    &.priority-low {
+        border-right: 4px solid $priority-low;
+    }
+
+    // محتوى المهمة
+    .task-content {
+        flex: 1;
+        @include flex-column;
+        gap: $spacing-sm;
+
+        .task-text {
+            font-size: $font-size-lg;
+            color: var(--text-color);
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .task-meta {
+            @include flex-center;
+            gap: $spacing-md;
+            flex-wrap: wrap;
+
+            @include mobile {
+                justify-content: flex-start;
+            }
+        }
+    }
+
+    // أزرار المهمة
+    .task-actions {
+        @include flex-center;
+        gap: $spacing-xs;
+
+        @include mobile {
+            justify-content: center;
+            margin-top: $spacing-sm;
+        }
+
+        .task-btn {
+            @include button-base;
+            background: transparent;
+            color: var(--text-color);
+            padding: $spacing-sm;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+
+            &:hover {
+                background: var(--border-color);
+                transform: scale(1.1);
+            }
+
+            // ألوان الأزرار عند التمرير
+            &.complete-btn:hover {
+                color: $success-color;
+            }
+
+            &.edit-btn:hover {
+                color: $primary-color;
+            }
+
+            &.delete-btn:hover {
+                color: $danger-color;
+            }
+        }
+    }
+
+    // حالة الحذف
+    &.removing {
+        @include fade-out;
+    }
+}
+
+// الفئات والأولويات
+.task-category {
+    padding: 0.25rem 0.75rem;
+    border-radius: 1rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+
+    // ألوان الفئات
+    &.personal {
+        background: rgba($category-personal, 0.1);
+        color: $category-personal;
+    }
+
+    &.work {
+        background: rgba($category-work, 0.1);
+        color: $category-work;
+    }
+
+    &.shopping {
+        background: rgba($category-shopping, 0.1);
+        color: $category-shopping;
+    }
+
+    &.health {
+        background: rgba($category-health, 0.1);
+        color: $category-health;
+    }
+}
+
+.task-priority {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.5rem;
+
+    // ألوان الأولويات
+    &.high {
+        color: $priority-high;
+    }
+
+    &.medium {
+        color: $priority-medium;
+    }
+
+    &.low {
+        color: $priority-low;
+    }
+}
+
+// الحالة الفارغة
+.empty-state {
+    text-align: center;
+    padding: $spacing-xl;
+    color: var(--text-muted);
+    display: none;
+
+    &.show {
+        display: block;
+    }
+
+    .empty-icon {
+        font-size: 4rem;
+        margin-bottom: $spacing-md;
+        opacity: 0.5;
+    }
+
+    .empty-title {
+        font-size: 1.5rem;
+        margin-bottom: $spacing-sm;
+        color: var(--text-color);
+    }
+
+    .empty-message {
+        font-size: $font-size-base;
+        opacity: 0.8;
+    }
+}
+
+// حقل التعديل
+.edit-input {
+    @include input-base;
+    width: 100%;
+    border-color: $primary-color;
+    font-size: $font-size-lg;
+}
+
+.edit-buttons {
+    @include flex-center;
+    gap: $spacing-xs;
+    margin-top: $spacing-sm;
+
+    .save-btn, .cancel-btn {
+        padding: $spacing-xs $spacing-sm;
+        border: none;
+        border-radius: $radius-sm;
+        cursor: pointer;
+        font-size: $font-size-sm;
+        transition: $transition;
+    }
+
+    .save-btn {
+        background: $success-color;
+        color: white;
+
+        &:hover {
+            background: darken($success-color, 10%);
+        }
+    }
+
+    .cancel-btn {
+        background: $danger-color;
+        color: white;
+
+        &:hover {
+            background: darken($danger-color, 10%);
+        }
+    }
+}

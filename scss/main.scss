@@ -1,0 +1,59 @@
+@import 'variables';
+@import 'mixins';
+@import 'base';
+@import 'header';
+@import 'sections';
+@import 'tasks';
+@import 'settings';
+@import 'responsive';
+
+// Notifications
+.notification {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: $spacing-md $spacing-lg;
+    border-radius: $radius-md;
+    color: white;
+    font-weight: 500;
+    z-index: 1000;
+    animation: slideDown 0.3s ease;
+    @include flex-center;
+    gap: $spacing-sm;
+    box-shadow: $shadow-lg;
+
+    &.success {
+        background: $success;
+    }
+
+    &.error {
+        background: $danger;
+    }
+
+    &.slide-up {
+        animation: slideUp 0.3s ease forwards;
+    }
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateX(-50%) translateY(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(-50%) translateY(-100%);
+        opacity: 0;
+    }
+}

@@ -1,0 +1,111 @@
+.main-content {
+    padding: $spacing-xl 0;
+}
+
+.add-task-section {
+    margin-bottom: $spacing-lg;
+}
+
+.task-form {
+    @include card;
+
+    .input-group {
+        @include flex-between;
+        gap: $spacing-md;
+        margin-bottom: $spacing-md;
+
+        @include mobile {
+            flex-direction: column;
+        }
+    }
+
+    .task-input {
+        @include input-style;
+        flex: 1;
+        padding: $spacing-md;
+
+        &::placeholder {
+            color: var(--text-muted);
+        }
+    }
+
+    .add-btn {
+        @extend .btn;
+        @extend .btn-primary;
+        padding: $spacing-md $spacing-lg;
+        white-space: nowrap;
+    }
+
+    .task-options {
+        @include flex-between;
+        gap: $spacing-lg;
+
+        @include mobile {
+            flex-direction: column;
+            gap: $spacing-md;
+        }
+    }
+
+    .option-group {
+        flex: 1;
+    }
+
+    .option-label {
+        @include flex-center;
+        gap: $spacing-sm;
+        color: var(--text-color);
+        font-weight: 500;
+
+        .option-select {
+            @include input-style;
+            padding: $spacing-sm;
+            cursor: pointer;
+        }
+    }
+}
+
+.filters-section {
+    margin-bottom: $spacing-lg;
+}
+
+.filters {
+    @include flex-between;
+    gap: $spacing-md;
+
+    @include mobile {
+        flex-direction: column;
+        gap: $spacing-md;
+    }
+}
+
+.filter-buttons {
+    @include flex-center;
+    gap: $spacing-xs;
+    background: var(--card-bg);
+    padding: $spacing-xs;
+    border-radius: $radius-md;
+    border: 1px solid var(--border-color);
+}
+
+.filter-btn {
+    @include button-reset;
+    padding: $spacing-sm $spacing-md;
+    border-radius: $radius-sm;
+    color: var(--text-color);
+    transition: $transition;
+
+    &:hover {
+        background: var(--border-color);
+    }
+
+    &.active {
+        background: $primary;
+        color: white;
+    }
+}
+
+.sort-select {
+    @include input-style;
+    padding: $spacing-sm $spacing-md;
+    cursor: pointer;
+}

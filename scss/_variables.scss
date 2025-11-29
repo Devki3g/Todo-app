@@ -1,0 +1,45 @@
+// Colors
+$primary: #3b82f6;
+$primary-dark: #2563eb;
+$secondary: #6b7280;
+$success: #10b981;
+$warning: #f59e0b;
+$danger: #ef4444;
+
+// Light Theme
+$bg-light: #f8fafc;
+$card-light: #ffffff;
+$text-light: #1e293b;
+$text-muted-light: #64748b;
+$border-light: #e2e8f0;
+
+// Dark Theme
+$bg-dark: #0f172a;
+$card-dark: #1e293b;
+$text-dark: #f1f5f9;
+$text-muted-dark: #94a3b8;
+$border-dark: #334155;
+
+// Spacing
+$spacing-xs: 0.5rem;
+$spacing-sm: 1rem;
+$spacing-md: 1.5rem;
+$spacing-lg: 2rem;
+$spacing-xl: 3rem;
+
+// Border Radius
+$radius-sm: 0.5rem;
+$radius-md: 0.75rem;
+$radius-lg: 1rem;
+
+// Shadows
+$shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+$shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+$shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+
+// Breakpoints
+$mobile: 768px;
+$tablet: 1024px;
+
+// Transitions
+$transition: all 0.3s ease;

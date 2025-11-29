@@ -1,0 +1,60 @@
+@include mobile {
+    .container {
+        padding: 0 $spacing-sm;
+    }
+
+    .header-content {
+        .header-main {
+            flex-wrap: wrap;
+        }
+    }
+
+    .app-title {
+        font-size: 1.25rem;
+    }
+
+    .stats {
+        .stat-item {
+            flex-direction: column;
+            gap: 0.25rem;
+            text-align: center;
+        }
+    }
+
+    .task-form {
+        padding: $spacing-md;
+    }
+
+    .filters {
+        .filter-buttons {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+
+    .task-item {
+        flex-direction: column;
+        align-items: stretch;
+        gap: $spacing-md;
+
+        .task-actions {
+            justify-content: center;
+        }
+    }
+
+    .setting-actions {
+        .btn {
+            min-width: auto;
+        }
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@include tablet {
+    .container {
+        max-width: 95%;
+    }
+}

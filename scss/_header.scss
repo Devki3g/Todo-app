@@ -1,0 +1,217 @@
+.navbar {
+    background: var(--card-bg);
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.content {
+    @include flex-between;
+    padding: $spacing-md 0;
+
+    @include mobile {
+        flex-direction: column;
+        gap: $spacing-md;
+    }
+}
+
+.box {
+    @include flex-center;
+    gap: $spacing-lg;
+
+    @include mobile {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+
+.nav-toggle {
+    @include button-reset;
+    display: none;
+    padding: $spacing-sm;
+    border-radius: $radius-md;
+    color: var(--text-color);
+    transition: $transition;
+
+    &:hover {
+        background: var(--border-color);
+    }
+
+    @include mobile {
+        display: block;
+    }
+}
+
+.title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-color);
+    @include flex-center;
+   gap: $spacing-sm;
+}
+
+.main-nav {
+    @include flex-center;
+    gap: $spacing-md;
+
+    @include mobile {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--card-bg);
+        flex-direction: column;
+        padding: $spacing-md;
+        box-shadow: $shadow-lg;
+        border: 1px solid var(--border-color);
+        display: none;
+
+        &.active {
+            display: flex;
+        }
+    }
+}
+
+.nav-list {
+    @include flex-center;
+    gap: $spacing-sm;
+    list-style: none;
+}
+
+.nav-item {
+    .nav-link {
+        @include button-reset;
+        @include flex-center;
+        gap: $spacing-xs;
+        padding: $spacing-sm $spacing-md;
+        border-radius: $radius-md;
+        color: var(--text-color);
+        font-weight: 500;
+        transition: $transition;
+        border: 2px solid transparent;
+
+        &:hover {
+            background: var(--border-color);
+        }
+
+        &.active {
+            background: $primary;
+            color: white;
+        }
+    }
+}
+
+.stats-box {
+    @include flex-center;
+    gap: $spacing-lg;
+
+    @include mobile {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+
+.task-stats {
+    @include flex-center;
+    gap: $spacing-lg;
+    background: var(--bg-color);
+    padding: $spacing-sm $spacing-md;
+    border-radius: $radius-md;
+    border: 1px solid var(--border-color);
+
+    @include mobile {
+        gap: $spacing-md;
+    }
+}
+
+.stat-item {
+    @include flex-center;
+    gap: $spacing-xs;
+
+    .stat-label {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+    }
+
+    .stat-value {
+        font-weight: 700;
+        color: $primary;
+        font-size: 1.1rem;
+    }
+}
+
+.theme-toggle {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 30px;
+
+    .theme-checkbox {
+        opacity: 0;
+        width: 0;
+        height: 0;
+        position: absolute;
+
+        &:checked + .toggle-slider {
+            background: $primary;
+
+            &::before {
+                transform: translateX(30px);
+            }
+
+            .fa-sun {
+                opacity: 0;
+            }
+
+            .fa-moon {
+                opacity: 1;
+            }
+        }
+    }
+
+    .toggle-slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: $secondary;
+        transition: $transition;
+        border-radius: 30px;
+        @include flex-center;
+
+        &::before {
+            position: absolute;
+            content: "";
+            height: 24px;
+            width: 24px;
+            left: 3px;
+            bottom: 3px;
+            background: white;
+            transition: $transition;
+            border-radius: 50%;
+            box-shadow: $shadow-sm;
+        }
+
+        .fa-sun,
+        .fa-moon {
+            position: absolute;
+            font-size: 0.8rem;
+            color: white;
+            transition: $transition;
+        }
+
+        .fa-sun {
+            left: 8px;
+            opacity: 1;
+        }
+
+        .fa-moon {
+            right: 8px;
+            opacity: 0;
+        }
+    }
+}
